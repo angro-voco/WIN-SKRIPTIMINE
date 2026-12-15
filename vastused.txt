@@ -1,0 +1,28 @@
+1. Mis on PowerShell? Mis on cmdlet?
+- PowerShell: Interaktiivne kasureatooriist ja skriptimiskeel korduvate haldustegevuste automatiseerimiseks. Skriptid salvestatakse .ps1 laiendiga failidena.
+- Cmdlet: PowerShelli sisseehitatud kask kindla tegevuse tegemiseks (kujul Tegusona-Nimisona, nt Get-Service). Kaks koige olulisemat abikasku on:
+  - Get-Command *otsingusona* - leiab sobivad kasud (nt Get-Command *Service*).
+  - Get-Help <kask> -Online - kuvab kasu kasutusjuhendi ja parameetrid.
+
+2. Muutujad (Variables)
+- Muutuja algab alati $ margiga ja hoiab endas vaartust hilisemaks kasutamiseks.
+- Naide:
+  $a = 10
+  $b = 4
+  $a + $b   # Tulemus: 14
+  $a * $b   # Tulemus: 40
+
+3. Andmetuubid PowerShellis (Data Types)
+Andmetuupi saab kontrollida meetodiga .GetType() ning vajadusel sundteisendada nurksulgudega [tuup]$muutuja:
+- Integer ([int32]): Taisarv (komakohaga arvud umardatakse, nt [int32]1.9 -> 2).
+- Floating Point ([float]): Komakohaga murdarv (nt 1.9).
+- String ([string]): Tekst ja tahemargid (jutumarkides, nt '1' + '1' -> '11').
+- Boolean ([boolean]): Toevaartus (True voi False).
+- DateTime ([datetime]): Kuupaev ja kellaaeg.
+
+4. Massiivid (Arrays)
+- Massiiv on samatuubiliste vaartuste nimekiri, mis luuakse kujul @(...).
+- Elementide poole poordutakse nurksulgudes oleva indeksi abil, kus loendamine algab nullist (0):
+  $nameArray = @("John", "Joe", "Mary")
+  $nameArray[0]   # Tulemus: John
+  $nameArray[1]   # Tulemus: Joe
